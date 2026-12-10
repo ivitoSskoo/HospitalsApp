@@ -27,21 +27,25 @@ namespace Hospital
                 Name = "Ivanina",
                 Diagnosis = "God complex"
             };
-            List<Patient> patients = new List<Patient>() { patient, patient1, patient2, patient3};
-            HospitalClass hospital = new HospitalClass()
+            List<Patient> crazypatients = new List<Patient>() { patient, patient1, patient2, patient3};
+            HospitalClass mentalhospital = new HospitalClass()
             {
                 Name = "Mental hospital",
                 Rooms = 100,
-                Patients = patients
+                Patients = crazypatients
             };
+            foreach (var item in crazypatients)
+            {
+                item.Hospital = mentalhospital;
+            }
             HospitalContext db = new HospitalContext();
             db.Patients.Add(patient);
             db.Patients.Add(patient1);
             db.Patients.Add(patient2);
             db.Patients.Add(patient3);
-            db.Hospitals.Add(hospital);
+            db.Hospitals.Add(mentalhospital);
             db.SaveChanges();
-            Console.WriteLine(hospital);
+            Console.WriteLine(mentalhospital);
         }
     }
 }

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hospital.Migrations
 {
     [DbContext(typeof(HospitalContext))]
-    [Migration("20261208084945_Create")]
+    [Migration("20261210060240_Create")]
     partial class Create
     {
         /// <inheritdoc />
@@ -37,15 +37,10 @@ namespace Hospital.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("PatientId")
-                        .HasColumnType("int");
-
                     b.Property<int>("Rooms")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("PatientId");
 
                     b.ToTable("Hospitals");
                 });
@@ -62,10 +57,7 @@ namespace Hospital.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("HospitalClassId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("HospitalId")
+                    b.Property<int?>("HospitalId")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -75,25 +67,18 @@ namespace Hospital.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("HospitalClassId");
+                    b.HasIndex("HospitalId");
 
                     b.ToTable("Patients");
                 });
 
-            modelBuilder.Entity("Hospital.Models.HospitalClass", b =>
-                {
-                    b.HasOne("Hospital.Models.Patient", "Patient")
-                        .WithMany()
-                        .HasForeignKey("PatientId");
-
-                    b.Navigation("Patient");
-                });
-
             modelBuilder.Entity("Hospital.Models.Patient", b =>
                 {
-                    b.HasOne("Hospital.Models.HospitalClass", null)
+                    b.HasOne("Hospital.Models.HospitalClass", "Hospital")
                         .WithMany("Patients")
-                        .HasForeignKey("HospitalClassId");
+                        .HasForeignKey("HospitalId");
+
+                    b.Navigation("Hospital");
                 });
 
             modelBuilder.Entity("Hospital.Models.HospitalClass", b =>

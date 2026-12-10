@@ -17,7 +17,7 @@ namespace Hospital.Models
         public string Name { get; set; }
         [Required]
         public string Diagnosis { get; set; }
-        public int HospitalId { get; set; }
+        public HospitalClass? Hospital { get; set; }
         public Patient()
         {
             

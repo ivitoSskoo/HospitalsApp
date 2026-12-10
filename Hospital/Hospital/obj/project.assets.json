@@ -4716,11 +4716,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ivanina.zapryanova\\source\\repos\\Hospital\\Hospital\\Hospital.csproj",
+      "projectUniqueName": "C:\\Users\\ivanina.zapryanova\\Documents\\GitHub\\HospitalsApp\\Hospital\\Hospital\\Hospital.csproj",
       "projectName": "Hospital",
-      "projectPath": "C:\\Users\\ivanina.zapryanova\\source\\repos\\Hospital\\Hospital\\Hospital.csproj",
+      "projectPath": "C:\\Users\\ivanina.zapryanova\\Documents\\GitHub\\HospitalsApp\\Hospital\\Hospital\\Hospital.csproj",
       "packagesPath": "C:\\Users\\ivanina.zapryanova\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ivanina.zapryanova\\source\\repos\\Hospital\\Hospital\\obj\\",
+      "outputPath": "C:\\Users\\ivanina.zapryanova\\Documents\\GitHub\\HospitalsApp\\Hospital\\Hospital\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
