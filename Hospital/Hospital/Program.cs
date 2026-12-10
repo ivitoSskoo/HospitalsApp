@@ -6,7 +6,7 @@ namespace Hospital
     {
         static void Main(string[] args)
         {
-            Patient patient = new Patient()
+            /*Patient patient = new Patient()
             {
                 Name = "Olga",
                 Diagnosis = "Murdarous tendencies"
@@ -45,7 +45,11 @@ namespace Hospital
             db.Patients.Add(patient3);
             db.Hospitals.Add(mentalhospital);
             db.SaveChanges();
-            Console.WriteLine(mentalhospital);
+            Console.WriteLine(mentalhospital);*/
+            Controller controller = new Controller();
+            controller.AddHospital();
+            controller.AddPatient();
+            controller.DisplayAll();
         }
     }
 }
